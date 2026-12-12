@@ -1,77 +1,65 @@
-Create a .env file in the root of your project and add the following:
+# FastAPI ToDo API
+
+**A clean REST API for managing todos, built with FastAPI and PostgreSQL.**
+Full CRUD, validated requests, and interactive API docs.
+
+---
+
+## Features
+
+- Create, list, get, update and delete todos
+- PostgreSQL storage with SQLAlchemy models
+- Request/response validation with Pydantic schemas
+- Auto-generated, interactive Swagger docs at `/docs`
+- Config through environment variables, deployed on Render
+
+## Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/todos` | Create a todo |
+| `GET` | `/todos` | List all todos |
+| `GET` | `/todos/{id}` | Get one todo |
+| `PUT` | `/todos/{id}` | Update a todo |
+| `DELETE` | `/todos/{id}` | Delete a todo |
+
+## Tech stack
+
+FastAPI · PostgreSQL · SQLAlchemy · Pydantic · Uvicorn · Render
+
+## Run locally
+
+```bash
+cd fastapi-todo-app
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Create a `.env` file (never commit this):
+```
 DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/fastapi_todo
+```
 
-Details:
-Username: postgres,
-Password: YOUR_PASSWORD (replace with your actual PostgreSQL password),
-Host: localhost,
-Port: 5432,
-Database Name: fastapi_todo
+Start the server:
+```bash
+uvicorn main:app --reload
+```
+Open http://127.0.0.1:8000/docs to try every endpoint in the browser.
 
+## Project structure
 
-# FastAPI Todo App Setup
+```
+fastapi-todo-app/
+  main.py          # routes
+  database.py      # DB connection and session
+  models.py        # SQLAlchemy table
+  schemas.py       # Pydantic schemas
+  requirements.txt
+```
 
----
+## What I'd do next
 
-## 📁 Create Project Folder
-
-YOUR_WORKSPACE_PATH> mkdir fastapi-todo-app  
-
----
-
-## 🧪 Create Virtual Environment
-
-YOUR_WORKSPACE_PATH> python -m venv post-env  
-
-Activate environment:
-
-YOUR_WORKSPACE_PATH> .\post-env\Scripts\activate  
-
----
-
-## 📥 Install Dependencies
-
-Install FastAPI and required packages:
-
-(post-env) YOUR_WORKSPACE_PATH> python -m pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv  
-
-Install Pydantic:
-
-(post-env) YOUR_WORKSPACE_PATH> pip install pydantic  
-
----
-
-## ▶️ Run the Project
-
-(post-env) YOUR_WORKSPACE_PATH\fastapi-todo-app> uvicorn main:app --host 0.0.0.0 --port 8000 --reload  
-
-App will run at:  
-http://127.0.0.1:8000/  
-
----
-
-## 📦 Create Requirements File
-
-(post-env) YOUR_WORKSPACE_PATH\fastapi-todo-app> pip freeze > requirements.txt  
-
----
-
-## ☁️ Deployment (Render)
-
-Go to: https://render.com  
-
-Steps:
-- Create a new service  
-- Choose **PostgreSQL**  
-- Name: `fastapi-todo`  
-- Database: `todos`  
-
----
-
-## 📌 Notes
-
-- Ensure virtual environment is activated before running commands  
-- Use `.env` file for environment variables  
-- Make sure PostgreSQL is configured properly
-
-Reference: https://youtu.be/41bRmKMb464
+- Add user accounts with JWT so each person sees only their own todos
+- Add pytest tests for every endpoint
+- Add filtering (done / not done) and pagination
